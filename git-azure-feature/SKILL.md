@@ -1,6 +1,6 @@
 ---
 name: git-azure-feature
-description: 當使用者要新增功能並推送到 Azure DevOps 時，依照固定的 git 分支流程操作（列出遠端分支、fetch、從 Production 建立新功能分支、本地開發與提交、推送並設定 upstream）。適用於「新增功能上 git 到 Azure」的場景。由 AI 決定分支名稱與 commit message 時，必須先檢查 git diff 了解程式碼變更，再決定，不得照舊或套用範例。
+description: 當使用者要新增功能並推送到 Azure DevOps 時，依照固定的 git 分支流程操作（列出遠端分支、fetch、由使用者選擇以遠端 main 或 Production 為起點建立新功能分支、本地開發與提交、推送並設定 upstream）。適用於「新增功能上 git 到 Azure」的場景。由 AI 決定分支名稱與 commit message 時，必須先檢查 git diff 了解程式碼變更，再決定，不得照舊或套用範例。
 ---
 
 # Azure DevOps 新增功能分支流程技能
@@ -9,11 +9,11 @@ description: 當使用者要新增功能並推送到 Azure DevOps 時，依照�
 
 當使用者要：
 - 新增一個功能（feature / bugfix / hotfix 等分支）
-- 以遠端 `Production` 分支為起點建立新分支
+- 以遠端 `main` 或 `Production` 分支為起點建立新分支（**由使用者選擇，不可自行預設**）
 - 將開發完成的程式碼提交並推送到 Azure DevOps
 - 第一次推送時設定 upstream 追蹤
 
-關鍵字：`git`、`Azure DevOps`、`Production`、`推送`、`新增功能分支`、`feature branch`、`push -u`
+關鍵字：`git`、`Azure DevOps`、`Production`、`main`、`起點分支`、`推送`、`新增功能分支`、`feature branch`、`push -u`
 
 ## 前提條件
 
@@ -23,7 +23,7 @@ description: 當使用者要新增功能並推送到 Azure DevOps 時，依照�
 
 ## 操作步驟
 
-### 步驟 1：列出所有遠端分支，確認 Production 存在
+### 步驟 1：列出所有遠端分支，確認候選起點分支存在
 
 ```bash
 git branch -r
@@ -37,7 +37,7 @@ git branch -r
   origin/Production
 ```
 
-確認有 `origin/Production` 這一行後，再進行下一步。
+確認 `origin/main` 與 `origin/Production` 至少存在一個，作為後續可選的起點分支。
 
 > 遠端名稱（如 `origin`）取自 `git branch -r` 輸出中斜線前面的部分，**不要填入完整的 Azure DevOps URL**。
 
@@ -47,27 +47,41 @@ git branch -r
 git fetch origin
 ```
 
-這會同步遠端的所有分支與標記，確保本機看到的 `origin/Production` 是最新狀態。
+這會同步遠端的所有分支與標記，確保本機看到的 `origin/main`、`origin/Production` 都是最新狀態。
 
-### 步驟 3：以遠端 Production 為起點建立新功能分支
+### 步驟 3：由使用者選擇起點分支，再建立新功能分支
+
+**這一步必須先詢問使用者要以哪個遠端分支為起點，不可自行預設 `Production` 或 `main`。** 以 `main` 與 `Production` 兩個選項提問即可；若專案另有其他主要分支，一併列出。
+
+AI 提供選項時，可依下列判斷原則給建議（僅供建議，最終仍由使用者決定）：
+
+| 情況 | 建議起點 | 原因 |
+|------|----------|------|
+| 變更的檔案只在 `main` 存在，`Production` 尚未包含 | `main` | 從 `Production` 開分支會變成「兩邊各自新增同名檔案」，PR 回 `main` 時產生 add/add 衝突 |
+| 修改已在 `Production` 的既有功能（線上問題修正、hotfix） | `Production` | 保持正式區血統，PR 可先回到 `main` 再進 `Production` |
+| 純新增檔案、與現有分支內容無關 | 兩者皆可 | 依 PR 目標分支與團隊慣例選擇，PR 目標應與起點一致 |
+
+確定起點後再執行：
 
 ```bash
-git checkout -b <新分支名稱> origin/Production
+git checkout -b <新分支名稱> origin/<起點分支>
 ```
 
-範例：
+範例（起點為 Production）：
 
 ```bash
 git checkout -b feature/order-export origin/Production
 ```
 
-或
+範例（起點為 main）：
 
 ```bash
-git checkout -b bugfix/close-xls origin/Production
+git checkout -b bugfix/close-xls origin/main
 ```
 
 成功後會切換到新分支，並自動設定追蹤關係（若遠端分支存在）。
+
+> 若無法詢問使用者（例如無人可回應的情境），停止操作並要求使用者指定起點分支，不要自行猜測。
 
 ### 步驟 4：開發、提交
 
@@ -114,7 +128,8 @@ git push -u origin feature/order-export
 | 情境 | 正確做法 | 禁止做法 |
 |------|----------|----------|
 | 遠端名稱 | 使用 `origin`（或 `git branch -r` 斜線前的部分） | 手動貼入 Azure DevOps 完整 URL |
-| 建立分支基準 | `origin/Production` | 直接從本機 `main` 或當前分支分出 |
+| 建立分支基準 | 先詢問使用者，再用 `origin/main` 或 `origin/Production` | 自行預設 `Production`／`main`，或直接從本機分支分出 |
+| 檔案只在 main 存在卻從 Production 開分支 | 選 `main` 為起點 | 硬用 `Production`，導致 PR 出現 add/add 衝突 |
 | 第一次推送 | `git push -u origin <分支>` | 僅 `git push`（會失敗，因未設定 upstream）|
 | 敏感資訊 | Commit 前掃描，不致入原始碼 | 將密碼、API Key、連線字串寫入程式碼 |
 
