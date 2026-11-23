@@ -64,3 +64,7 @@ Load the one the user asked for, from this folder, and follow it instead of gues
 | `help.md` | "ponytail help", "how do I use ponytail" | Levels and this file list. |
 
 All five are one-shot reports: they read and report, they change no code and no mode.
+
+## Source
+
+Adapted from https://github.com/dietrichgebert/ponytail (MIT), installed as a plain skill without the plugin: no slash commands, no mode persistence, no band.
