@@ -1,4 +1,4 @@
-# C# / .NET Code Review Guide
+﻿# C# / .NET Code Review Guide
 
 > C# / .NET 8 代码审查指南，覆盖 C# 12 新特性、异步编程、EF Core 性能、ASP.NET Core 最佳实践、依赖注入、LINQ 等核心主题。
 
@@ -78,7 +78,6 @@ var add = (int a, int b = 1) => a + b;
 
 ## 异步编程
 
-> 📖 通用并发模式和跨语言示例详见 [异步与并发跨语言指南](cross-cutting/async-concurrency-patterns.md)
 
 ### Task.Wait() / .Result / async void 是严重反模式
 
@@ -177,7 +176,6 @@ await using var client = new DataClient();
 
 ### N+1 查询问题
 
-> 📖 通用原理和跨语言方案详见 [N+1 查询跨语言指南](cross-cutting/n-plus-one-queries.md)
 
 ```csharp
 // ❌ 经典 N+1——每个 Blog 触发一次查询获取 Posts

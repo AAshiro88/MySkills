@@ -1,4 +1,4 @@
-# Svelte / SvelteKit Code Review Guide
+﻿# Svelte / SvelteKit Code Review Guide
 
 Svelte 5 / SvelteKit 审查重点：Runes 响应式系统、Server/Client 边界、Form Actions、Store 迁移、以及安全性。
 
@@ -907,7 +907,6 @@ export async function load({ params }) {
 
 Svelte/SvelteKit 默认自动转义模板表达式。审查重点：`{@html}` 的使用、`$env/static/private` 泄露、CSRF 内建防护。
 
-> **跨框架 XSS 防护详见 [XSS Prevention Guide](cross-cutting/xss-prevention.md)**，含 React/Vue/Angular/Svelte 示例及 CSP 配置。
 
 ### 不暴露私有环境变量
 

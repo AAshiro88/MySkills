@@ -1,4 +1,4 @@
-# FastAPI Code Review Guide
+﻿# FastAPI Code Review Guide
 
 > FastAPI code review guide covering dependency injection (`Depends`), Pydantic v2 validation boundaries, async correctness, database session lifecycle and N+1, security, and a test-driven verification workflow that turns the reviewer's in-process test client into a tool for *proving* bugs rather than guessing at them.
 
@@ -289,7 +289,6 @@ async def signup(user: UserCreate, tasks: BackgroundTasks):
 
 ## Database Sessions & N+1
 
-> 📖 For cross-language N+1 patterns and solutions, see [N+1 Queries Guide](cross-cutting/n-plus-one-queries.md)
 
 ### One session per request, injected — not a global
 
@@ -393,7 +392,6 @@ The [Test-Driven Verification](#test-driven-verification) section reproduces exa
 
 ### Parameterize SQL; never f-string user input
 
-> **跨语言 SQL 注入防护详见 [SQL Injection Prevention Guide](cross-cutting/sql-injection-prevention.md)**，含 Python/Java/Go/Node.js/PHP/C# 示例及 ORM 不安全用法。
 
 ### Don't widen CORS to credentials + wildcard
 

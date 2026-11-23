@@ -1,4 +1,4 @@
-# Python Code Review Guide
+﻿# Python Code Review Guide
 
 > Python 代码审查指南，覆盖类型注解、async/await、测试、异常处理、性能优化等核心主题。
 
@@ -187,7 +187,6 @@ def render(obj: object) -> None:
 
 ## 异步编程
 
-> 📖 通用并发模式和跨语言示例详见 [异步与并发跨语言指南](cross-cutting/async-concurrency-patterns.md)
 
 ### async/await 基础
 
@@ -367,7 +366,6 @@ async def producer_consumer():
 
 ## 异常处理
 
-> 📖 通用原则和跨语言示例详见 [错误处理跨语言指南](cross-cutting/error-handling-principles.md)
 
 ### 异常捕获最佳实践
 

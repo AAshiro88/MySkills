@@ -1,4 +1,4 @@
-# Java Code Review Guide
+﻿# Java Code Review Guide
 
 Java 审查重点：Java 17/21 新特性、Spring Boot 3 最佳实践、并发编程（虚拟线程）、JPA 性能优化以及代码可维护性。
 
@@ -195,7 +195,6 @@ public record PaymentProperties(String apiKey, int timeout, String url) {}
 
 ### N+1 查询问题
 
-> 📖 通用原理和跨语言方案详见 [N+1 查询跨语言指南](cross-cutting/n-plus-one-queries.md)
 
 ```java
 // ❌ FetchType.EAGER 或 循环中触发懒加载

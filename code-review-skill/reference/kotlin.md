@@ -1,4 +1,4 @@
-# Kotlin / Android Code Review Guide
+﻿# Kotlin / Android Code Review Guide
 
 > Kotlin/Android 代码审查指南，覆盖协程作用域与取消、Flow 陷阱、Compose 重组、空安全、内存泄漏、架构分层与密封类状态建模等核心主题。
 
@@ -17,7 +17,6 @@
 
 ## 协程：作用域与取消
 
-> 📖 通用并发模式和跨语言示例详见 [异步与并发跨语言指南](cross-cutting/async-concurrency-patterns.md)
 
 ### 避免 GlobalScope
 

@@ -1,4 +1,4 @@
-# Security Review Guide
+﻿# Security Review Guide
 
 Security-focused code review checklist based on OWASP Top 10 and best practices.
 
@@ -59,7 +59,6 @@ Every major language and framework has a parameterized query mechanism:
 - PHP: PDO prepared statements / Laravel Eloquent
 - C#: ADO.NET `SqlParameter` / Dapper / EF Core LINQ
 
-> **See [SQL Injection Prevention Guide](cross-cutting/sql-injection-prevention.md) for complete cross-language examples, ORM unsafe patterns, dynamic identifier handling, and detection tools.**
 
 ### XSS Prevention
 
@@ -74,7 +73,6 @@ Every major framework auto-escapes by default:
 
 For defense-in-depth, configure Content Security Policy (CSP) with nonce-based `script-src`.
 
-> **See [XSS Prevention Guide](cross-cutting/xss-prevention.md) for complete cross-framework examples, CSP configuration, input validation vs output encoding, and detection tools.**
 
 ### CSRF Prevention
 

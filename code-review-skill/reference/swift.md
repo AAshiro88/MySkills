@@ -1,4 +1,4 @@
-# Swift Code Review Guide
+﻿# Swift Code Review Guide
 
 A code review checklist for modern Swift (5.9+/6), covering SwiftUI, Swift Concurrency, and the Swift API Design Guidelines.
 
@@ -275,7 +275,6 @@ struct Container {
 
 ## 4. Error Handling
 
-> 📖 For cross-language error handling principles, see [Error Handling Guide](cross-cutting/error-handling-principles.md)
 
 ### 4.1 Avoid try! and try?
 
@@ -369,7 +368,6 @@ do {
 
 ## 5. Swift Concurrency
 
-> 📖 For cross-language concurrency patterns, see [Async & Concurrency Guide](cross-cutting/async-concurrency-patterns.md)
 
 ### 5.1 Prefer async/await Over Nested Callbacks
 

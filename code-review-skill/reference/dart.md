@@ -1,4 +1,4 @@
-# Dart / Flutter Code Review Guide
+﻿# Dart / Flutter Code Review Guide
 
 > Code review guidelines for Dart 3 and Flutter focusing on widget rebuilds, const constructors, null safety, isolates, async in `build`, Riverpod/Bloc state pitfalls, platform channels, keys, disposal, and testability. Not a language tutorial.
 
@@ -193,13 +193,12 @@ class ProfileTile extends StatelessWidget {
 }
 ```
 
-Null-related crashes are still crashes. See [Error Handling Guide](cross-cutting/error-handling-principles.md) for fail-fast vs. swallowing.
+Null-related crashes are still crashes; fail fast rather than silently swallowing errors.
 
 ---
 
 ## Isolates
 
-> 📖 Cross-language concurrency patterns: [Async & Concurrency Guide](cross-cutting/async-concurrency-patterns.md)
 
 Flutter's UI isolate must stay free of heavy JSON, image, and crypto work. Dart isolates do not share memory; messages must be sendable.
 
@@ -664,7 +663,5 @@ Review questions:
 - [Riverpod: Refs (`watch` vs `read`)](https://riverpod.dev/docs/concepts2/refs)
 - [Bloc: BlocListener vs BlocBuilder](https://bloclibrary.dev/bloc-concepts/)
 - [Key class](https://api.flutter.dev/flutter/foundation/Key-class.html)
-- [Error Handling Guide](cross-cutting/error-handling-principles.md)
-- [Async & Concurrency Guide](cross-cutting/async-concurrency-patterns.md)
 - [Performance Review Guide](performance-review-guide.md)
 - [Security Review Guide](security-review-guide.md)

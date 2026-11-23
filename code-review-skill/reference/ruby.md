@@ -1,4 +1,4 @@
-# Ruby and Rails Code Review Guide
+﻿# Ruby and Rails Code Review Guide
 
 > Code review guidance for Ruby 3.4+/4.0 and Rails 8.x, with emphasis on Ruby semantics, controller boundaries, Active Record correctness, query performance, background jobs, and tests.
 
@@ -302,7 +302,6 @@ end
 
 Inside a `rescue` block, raising a new exception keeps the rescued exception as its implicit `cause`. Constructing a new exception, such as `raise Payments::Unavailable, error.message`, creates a new backtrace; do that only when the boundary needs a domain-specific error.
 
-See [Error Handling Guide](cross-cutting/error-handling-principles.md) for boundary, cause-chain, and reporting principles shared across ecosystems.
 
 Review questions:
 - Is structured context logged without secrets or full payment data?
@@ -399,7 +398,6 @@ Review questions:
 - Is `Arel.sql` used only for a developer-controlled literal?
 - Are dynamic columns and directions selected from an allowlist?
 
-See [SQL Injection Guide](cross-cutting/sql-injection-prevention.md) for parameterization and dynamic-identifier patterns across ORMs.
 
 ### Keep Rendering and Redirects on an Allowlist
 
@@ -617,7 +615,6 @@ orders = Order.eager_load(:customer).where(customers: { active: true })
 
 `eager_load` uses a `LEFT OUTER JOIN`. It can change result cardinality when it joins a collection association: a parent may appear once per matching child. Use `distinct`, a subquery, or separate the filtering query from `preload` when the caller needs one parent row per record.
 
-See [N+1 Queries Guide](cross-cutting/n-plus-one-queries.md) for cross-framework detection and loading strategies.
 
 Review questions:
 - Does a serializer, view, GraphQL resolver, or job walk unloaded associations?

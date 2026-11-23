@@ -1,4 +1,4 @@
-# Go 代码审查指南
+﻿# Go 代码审查指南
 
 基于 Go 官方指南、Effective Go 和社区最佳实践的代码审查清单。
 
@@ -22,7 +22,6 @@
 
 ## 1. 错误处理
 
-> 📖 通用原则和跨语言示例详见 [错误处理跨语言指南](cross-cutting/error-handling-principles.md)
 
 ### 1.1 永远不要忽略错误
 
@@ -121,7 +120,6 @@ if err != nil {
 
 ## 2. 并发与 Goroutine
 
-> 📖 通用并发模式和跨语言示例详见 [异步与并发跨语言指南](cross-cutting/async-concurrency-patterns.md)
 
 ### 2.1 避免 Goroutine 泄漏
 

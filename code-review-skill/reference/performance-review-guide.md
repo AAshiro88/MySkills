@@ -744,7 +744,7 @@ function factorial(n) {
 
 ## 低级别效率反模式
 
-代码层面的效率失误，独立于架构层面的性能问题。补充 [common-bugs-checklist.md](common-bugs-checklist.md) 中已涵盖的资源管理与并发缺陷。
+代码层面的效率失误，独立于架构层面的性能问题。
 
 ### 不必要的重复工作
 
@@ -786,7 +786,7 @@ const [a, b] = await Promise.all([fetchA(), fetchB()]);
 
 ### 无界数据结构
 
-> 资源生命周期相关缺陷（未关闭的连接、未移除的监听器、未清除的定时器）见 [common-bugs-checklist.md → Resource Management](common-bugs-checklist.md#resource-management)。本节聚焦 *容量边界*。
+> 本节聚焦 *容量边界*（另需注意未关闭的连接、未移除的监听器、未清除的定时器等资源泄漏）。
 
 - [ ] 全局 dict / list / 缓存是否有 `max-size` 或 TTL？
 - [ ] 累积型数据结构（队列、日志、metrics buffer）是否有上限？

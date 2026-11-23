@@ -1,4 +1,4 @@
-# Java 8 / Legacy Stack Code Review Guide
+﻿# Java 8 / Legacy Stack Code Review Guide
 
 Review guidance for codebases still on **Java 8** (and nearby legacy stacks: Spring Boot 2.x, `javax.*`, Hibernate 5). Do **not** require Java 17/21 features (records, text blocks, virtual threads, `ProblemDetail`, etc.) on these PRs.
 
@@ -420,7 +420,6 @@ Entity annotations come from `javax.persistence.*`.
 
 ### N+1
 
-> Cross-language background: [N+1 query guide](cross-cutting/n-plus-one-queries.md)
 
 ```java
 // ❌ EAGER, or loops that trigger lazy loads

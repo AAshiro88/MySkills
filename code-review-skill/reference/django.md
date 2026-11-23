@@ -1,4 +1,4 @@
-# Django / DRF Code Review Guide
+﻿# Django / DRF Code Review Guide
 
 > Django / DRF 代码审查指南，覆盖安全审查、N+1 查询优化、Serializer 反模式、ViewSet 最佳实践、异步视图及生产安全配置等核心主题。
 
@@ -20,7 +20,6 @@
 
 Django 模板引擎默认自动转义。审查重点：`mark_safe`、`autoescape off`、`format_html` 的使用。
 
-> **跨框架 XSS 防护详见 [XSS Prevention Guide](cross-cutting/xss-prevention.md)**，含 React/Vue/Angular/Svelte 示例及 CSP 配置。
 
 ### CSRF 防护
 
@@ -82,7 +81,6 @@ CSRF_COOKIE_SAMESITE = "Lax"
 
 Django ORM 自动参数化查询。审查重点：`raw()`、`extra()`、`RawSQL`、`connection.cursor()` 中的字符串拼接。
 
-> **跨语言 SQL 注入防护详见 [SQL Injection Prevention Guide](cross-cutting/sql-injection-prevention.md)**，含 Python/Java/Go/Node.js/PHP/C# 示例及 ORM 不安全用法。
 
 ### 文件上传安全
 
@@ -118,7 +116,6 @@ def validate_upload(file):
 
 ## N+1 查询优化
 
-> 📖 通用原理和跨语言方案详见 [N+1 查询跨语言指南](cross-cutting/n-plus-one-queries.md)
 
 ### select_related（ForeignKey / OneToOne）
 

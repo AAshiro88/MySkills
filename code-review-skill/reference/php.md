@@ -1,4 +1,4 @@
-# PHP Code Review Guide
+﻿# PHP Code Review Guide
 
 > PHP 8.x code review guide covering the type system, modern language features, OOP modeling, PDO data access, security, error handling, Composer dependencies, performance, and testing.
 
@@ -356,7 +356,6 @@ When reviewing upload features, check size limits, MIME detection, extensions, a
 
 PHP's PDO and mysqli both support prepared statements. Never concatenate user input into SQL strings. Dynamic identifiers (table/column names) must go through a whitelist mapping.
 
-> **跨语言 SQL 注入防护详见 [SQL Injection Prevention Guide](cross-cutting/sql-injection-prevention.md)**，含 Python/Java/Go/Node.js/PHP/C# 示例及 ORM 不安全用法。
 
 ### Wrap multi-step writes in transactions
 
@@ -385,7 +384,6 @@ Don't casually put external, non-rollbackable side effects (an actual charge, an
 
 ### Avoid N+1 queries
 
-> 📖 For cross-language N+1 patterns and solutions, see [N+1 Queries Guide](cross-cutting/n-plus-one-queries.md)
 
 ```php
 <?php
@@ -411,7 +409,6 @@ In ORMs like Laravel/Doctrine, check eager loading, join fetch, selected columns
 
 ## Error Handling
 
-> 📖 For cross-language error handling principles, see [Error Handling Guide](cross-cutting/error-handling-principles.md)
 
 ### Catch specific exceptions, keep context
 
