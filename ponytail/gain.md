@@ -1,7 +1,6 @@
 # Ponytail Gain
 
-Display this scoreboard when asked. One-shot: do NOT change mode, write flag
-files, or persist anything.
+Display this scoreboard when asked, and **explain the figures to the user in Traditional Chinese** (per `AGENTS.md`, unless another language is requested). One-shot: do NOT change mode, write flag files, or persist anything.
 
 The figures are the published agentic benchmark of Ponytail 5: headless Claude
 Code (Opus 5.5, default effort) on 39 tasks (feature tickets in a real FastAPI +

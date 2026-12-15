@@ -15,6 +15,9 @@ Perform structured, constructive code reviews focused on correctness, security, 
 
 ## Core Rules
 
+- **繁體中文輸出與註解（對齊 `AGENTS.md`）**：一律使用**繁體中文**撰寫審查報告（除非使用者明確指定其他語言）；程式碼識別字一律使用英文；任何建議修復程式碼（Fix snippet）中的註解**一律轉換為繁體中文**（即使 `reference/*.md` 參考檔包含簡體中文或英文，也不得在輸出中夾帶簡體字）。
+- **唯讀靜態審查**：不主動執行 Build、Test、Lint、Format 等操作（除非使用者明確要求）；若僅為靜態檢視，須明確說明未執行測試，不得宣稱「已測試通過」。
+- **Secret 遮罩**：若在程式碼或設定檔發現疑似 Secret / Credential，依 `AGENTS.md` 僅顯示遮罩後片段，嚴禁完整貼入報告。
 - **Focus on high-signal issues**: logic bugs, edge cases, security vulnerabilities, performance bottlenecks, error handling, API design, test coverage, and reuse of existing helpers.
 - **Skip what automation handles**: formatting, import ordering, lint rules, and trivial typos.
 - **Be constructive and actionable**: explain *why* an issue matters, cite exact `file:line`, and provide a concrete fix or question rather than vague commands.
@@ -68,16 +71,16 @@ Perform structured, constructive code reviews focused on correctness, security, 
 
 | Language / Framework | Reference |
 |----------------------|-----------|
-| **Angular 17+** | [angular.md](reference/angular.md) |
+| **Angular 17–20+** | [angular.md](reference/angular.md) |
 | **C** | [c.md](reference/c.md) |
 | **C++** | [cpp.md](reference/cpp.md) |
-| **C# / .NET** | [csharp.md](reference/csharp.md) |
+| **C# / .NET (8–10, C# 12–14)** | [csharp.md](reference/csharp.md) |
 | **CSS / Less / Sass** | [css-less-sass.md](reference/css-less-sass.md) |
 | **Dart / Flutter** | [dart.md](reference/dart.md) |
 | **Django / DRF** | [django.md](reference/django.md) |
 | **FastAPI** | [fastapi.md](reference/fastapi.md) |
 | **Go** | [go.md](reference/go.md) |
-| **Java 17/21 (Spring Boot 3)** | [java.md](reference/java.md) |
+| **Java 17/21/25 (Spring Boot 3+)** | [java.md](reference/java.md) |
 | **Java 8 (Spring Boot 2)** | [java8.md](reference/java8.md) |
 | **Kotlin / Android** | [kotlin.md](reference/kotlin.md) |
 | **NestJS** | [nestjs.md](reference/nestjs.md) |

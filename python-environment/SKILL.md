@@ -11,6 +11,8 @@ description: 使用或執行 Python、建立 / 修改 Python 專案、處理 ven
 - 優先使用專案既有虛擬環境與套件版本。
 - 本機專案使用 Anaconda，優先檢查既有 Anaconda 環境；常見安裝位置為 `C:\ProgramData\Anaconda3`，不得在未確認實際環境前硬套固定路徑。
 - 使用 `conda activate` 前，先確認目標環境名稱與專案既有設定，不任意建立或切換環境。
+- **Windows / 獨立 Shell Session 注意事項**：在每次指令皆為獨立工作階段的 PowerShell 環境中，`conda activate` 或 `Activate.ps1` 的環境變數無法跨指令保留，且可能尚未初始化 conda shell hook；確認目標環境後，應優先直接使用該環境的 `python.exe` 完整路徑（或 `conda run -n <env_name> python ...`）。
+- 依 `AGENTS.md` 原則，除唯讀確認環境與版本（如 `python --version`）外，**不主動執行專案程式、測試或套件安裝指令**，除非使用者明確要求。
 - 不在系統 Python 中任意安裝套件。
 
 ## Python 版本要求
@@ -23,16 +25,14 @@ description: 使用或執行 Python、建立 / 修改 Python 專案、處理 ven
   - 執行 `python --version`（或 `python -V`）取得實際版本。
 - 無法確認版本時，明確說明不確定，不猜測、不捏造版本號。
 
-## requirements（必要）
+## 依賴清單維護（必要）
 
-- Python 專案必須維護 `requirements.txt`（或 `pyproject.toml`、lockfile）。
-  - 新專案建立時，應同時建立 `requirements.txt`。
-  - 依賴變更、套件升級或環境異動後，一併同步更新。
-- 產出方式：以實際環境 `pip freeze` 產出完整清單，或列出主要直接依賴（含版本），
-  並標註產生方式與時間。
-- 不得以「小程式、測試用途、只有 venv」為由省略 `requirements.txt`。
-- 需自訂 index 的套件（如 `torch==X.X+cuXXX`），
-  於 requirements.txt 或 README 中註明對應 `--index-url`。
+- Python 專案必須維護單一權威依賴清單：
+  - 使用傳統 `venv` / `conda` + `pip` 的專案：新專案建立時應同時建立 `requirements.txt`，並在依賴變更、套件升級或環境異動後同步更新。
+  - 使用現代套件管理工具（如 `uv`、`poetry`）的專案：維護 `pyproject.toml` 與對應 lockfile（`uv.lock` / `poetry.lock`），不強制重複維護兩份清單以免失同步。
+- 產出 `requirements.txt` 方式：以實際環境 `pip freeze` 產出完整清單，或列出主要直接依賴（含版本），並標註產生方式與時間。
+- 絕不得以「小程式、測試用途、只有虛擬環境」為由省略依賴清單檔案。
+- 需自訂 index 的套件（如 `torch==X.X+cuXXX`），於 `requirements.txt` / `pyproject.toml` 或 README 中註明對應 `--index-url`。
 
 ## 環境不符時的處理
 

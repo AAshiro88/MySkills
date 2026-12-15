@@ -11,6 +11,7 @@ description: 新增或修改 Web API、Controller、Handler、Page、Service，�
 - 不可只依賴前端隱藏按鈕、Disabled、JavaScript 或 UI 權限控制；Server 必須重新驗證使用者權限。
 - 不可信任 Client 提供的 `UserId`、`Role`、`CompanyId`、`TenantId` 等欄位來決定實際權限。
 - 防止 IDOR / BOLA / Object-Level Authorization 問題。
+- 驗證 JWT / Access Token 時，必須於 Server 端明確限定允許的簽章演算法（禁止 `alg: none` 或對稱／非對稱演算法混淆），並完整檢查簽章、`exp`、`nbf`、`iss` 與 `aud`。
 - 防止 Mass Assignment / Over-posting：不要直接將 Client Model Binding 的完整物件當成可修改資料來源；敏感欄位如 Role、Permission、Owner、CompanyId、TenantId、IsAdmin、Status 等，應由 Server 明確決定或使用 Allowlist / DTO。
 - 多租戶資料必須在 Server / Database 層正確限制 Tenant / Company 範圍。
 - 若使用 Row-Level Security，必須確認實際查詢條件與 Session / Tenant Context 不會被使用者竄改。
@@ -31,6 +32,7 @@ description: 新增或修改 Web API、Controller、Handler、Page、Service，�
 
 - 來自 Client、URL、Header、Form、JSON、Cookie、File、Webhook、第三方 API 的資料都視為不受信任。
 - Server 必須驗證型別、格式、長度、範圍與業務規則；不以 Client-side Validation 作為唯一防線。
+- 防範 Open Redirect：所有登入後導向或參數控制的重導向（如 `returnUrl`、`redirect_uri`）必須限制為站內相對路徑（排除 `//evil.com` 等協定相對 URL）或嚴格比對白名單網域。
 - 輸出到 HTML、JavaScript、SQL、Shell、Command、Log、URL 等不同 Context 時，使用對應的安全編碼或參數化方式。
 
 ## Rate Limit / Resource Control
@@ -55,6 +57,6 @@ description: 新增或修改 Web API、Controller、Handler、Page、Service，�
 
 ## 修改安全機制時的相容性
 
-- 修改權限、Session、Cookie、CORS、CSRF、Encryption、SSO、API Contract 時，檢查相關 Client / Server / Integration，特別檢查既有相依功能。
-- 不透過關閉安全功能來解決相容性問題；衝突時明確指出 Trade-off。
+- 修改權限、Session、Cookie、CORS、CSRF、Encryption、SSO、API Contract 時，檢查相關 Client / Server / Integration，特別檢查既有相依功能與影響範圍。
+- 不透過關閉安全功能來解決相容性問題；衝突時明確指出安全與功能上的 Trade-off。
 - 修改 Authentication、Authorization、ACL、IAM、Firewall、CORS、Security Policy 屬高風險操作，須符合 `AGENTS.md` 的確認規則。

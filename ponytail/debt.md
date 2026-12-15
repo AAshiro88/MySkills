@@ -19,20 +19,19 @@ about a keyboard shortcut.
 
 ## Output
 
+**一律使用繁體中文輸出報告**（除非使用者明確指定其他語言）。
+
 One row per marker, grouped by file:
 
-`<file>:<line>, <what was simplified>. ceiling: <the limit named>. upgrade: <the trigger to revisit>.`
+`<file>:<line>｜簡化內容：<簡化項目>｜上限：<限制上限>｜升級條件：<何時需升級>`
 
-The convention is `shortcut: <ceiling>, <upgrade path>`, so pull the ceiling
-and the trigger straight from the comment. Want an owner per row too? add
-`git blame -L<line>,<line>`.
+The convention is `shortcut: <限制上限>，<何時需升級>`（支援半形逗號 `,` 或全形逗號 `，` 分隔），pull the ceiling and the trigger straight from the comment. Want an owner per row too? Add `git blame -L<line>,<line>`.
 
 Flag the rot risk: any marker comment that names no upgrade path or
-trigger gets a `no-trigger` tag, those are the ones that silently rot.
+trigger gets a `無升級條件（no-trigger）` tag, those are the ones that silently rot.
 
-End with `<N> markers, <M> with no trigger.` Nothing found: `No shortcut debt. Clean ledger.`
+End with `共 <N> 個標記，其中 <M> 個缺少升級條件。` Nothing found: `無捷徑技術債標記。`
 
 ## Boundaries
 
-Reads and reports only, changes nothing. To persist it, ask and it writes the
-ledger to a file (e.g. `PONYTAIL-DEBT.md`). One-shot.
+Reads and reports only, changes nothing. Only write the ledger to a file (e.g. `PONYTAIL-DEBT.md`) when the user explicitly requests file persistence. One-shot.

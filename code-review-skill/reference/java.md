@@ -1,6 +1,6 @@
 ﻿# Java Code Review Guide
 
-Java 审查重点：Java 17/21 新特性、Spring Boot 3 最佳实践、并发编程（虚拟线程）、JPA 性能优化以及代码可维护性。
+Java 审查重点：Java 17/21/25 LTS 新特性、Spring Boot 3+ 最佳实践、并发编程（虚拟线程）、JPA 性能优化以及代码可维护性。
 
 > For Java 8 / Spring Boot 2 / `javax.*` legacy stacks, use the [Java 8 Guide](java8.md).
 
@@ -285,6 +285,10 @@ ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor();
 
 // 在虚拟线程中，阻塞操作（如 DB 查询、HTTP 请求）几乎不消耗 OS 线程资源
 ```
+
+> **審查提示（Virtual Threads 常見陷阱）**：
+> - **Carrier Thread Pinning**：在 Java 21–23 中，若於 `synchronized` 區塊內執行阻塞 I/O，會將虛擬執行緒釘選在載體執行緒上（Java 24+ JEP 491 已大幅改善，跨版本專案仍須改用 `ReentrantLock`）。
+> - **避免濫用 `ThreadLocal`**：高併發大量虛擬執行緒下存放大型物件易造成記憶體膨脹；Java 25+（JEP 506）可評估改用 `ScopedValue` 傳遞唯讀上下文。
 
 ### 线程安全
 

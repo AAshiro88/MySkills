@@ -1,10 +1,11 @@
 ﻿# C# / .NET Code Review Guide
 
-> C# / .NET 8 代码审查指南，覆盖 C# 12 新特性、异步编程、EF Core 性能、ASP.NET Core 最佳实践、依赖注入、LINQ 等核心主题。
+> C# / .NET 8–10 代码审查指南，覆盖 C# 12–14 新特性、异步编程、EF Core 性能、ASP.NET Core 最佳实践、依赖注入、LINQ 等核心主题。
 
 ## 目录
 
 - [C# 12 新特性](#c-12-新特性)
+- [C# 13 / 14 與 .NET 9 / 10 審查重點](#c-13--14-與-net-9--10-審查重點)
 - [异步编程](#异步编程)
 - [EF Core 性能](#ef-core-性能)
 - [ASP.NET Core 最佳实践](#aspnet-core-最佳实践)
@@ -73,6 +74,54 @@ var addDefault = (int a) => a + 1;
 // ✅ 默认参数
 var add = (int a, int b = 1) => a + b;
 ```
+
+---
+
+## C# 13 / 14 與 .NET 9 / 10 審查重點
+
+### `System.Threading.Lock` 型別誤用（C# 13 / .NET 9+）
+
+```csharp
+// ❌ 誤將 Lock 宣告或轉型為 object，導致編譯器退回使用舊版 Monitor.Enter（喪失效能與型別安全）
+private readonly object _gate = new System.Threading.Lock();
+
+// ✅ 直接使用 Lock 型別搭配 lock 陳述式（編譯器會產生 Lock.Scope）
+private readonly Lock _gate = new();
+public void UpdateState()
+{
+    lock (_gate)
+    {
+        // 臨界區操作
+    }
+}
+```
+
+### `params ReadOnlySpan<T>` 與集合參數配置（C# 13）
+
+- 熱路徑（Hot path）接收可變參數時，優先檢查是否可改用 `params ReadOnlySpan<T>`，避免每次呼叫都配置新陣列。
+
+### `field` 關鍵字取代多餘私有支援欄位（C# 14 / .NET 10）
+
+```csharp
+// ❌ 僅為了在 set 做驗證而額外宣告私有欄位
+private string _name = string.Empty;
+public string Name
+{
+    get => _name;
+    set => _name = value ?? throw new ArgumentNullException(nameof(value));
+}
+
+// ✅ C# 14 使用 field 關鍵字直接存取編譯器合成欄位
+public string Name
+{
+    get;
+    set => field = value ?? throw new ArgumentNullException(nameof(value));
+} = string.Empty;
+```
+
+### `.NET 9+ HybridCache` 取代手寫分散式快取防擊穿樣板碼
+
+- 審查同時操作記憶體快取（`IMemoryCache`）與分散式快取（`IDistributedCache`）並自行手寫鎖定防擊穿（Cache Stampede）的程式碼時，評估是否改用內建 `HybridCache`，同時檢查快取過期策略與序列化設定，避免自訂快取同步漏洞。
 
 ---
 

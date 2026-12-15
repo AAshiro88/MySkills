@@ -1,6 +1,6 @@
 # Angular Code Review Guide
 
-> Angular 17+ 代码审查指南，覆盖 Signals、Standalone 组件、RxJS 反模式、Zoneless 变更检测、模板最佳实践及性能优化等核心主题。
+> Angular 17–20+ 代码审查指南，覆盖 Signals、Standalone 组件、RxJS 反模式、Zoneless 变更检测、模板最佳实践及性能优化等核心主题。
 
 ## 目录
 
@@ -109,6 +109,11 @@ effect(() => {
 // 💡 "There are no situations where effect is good,
 //    only situations where it is appropriate."
 ```
+
+> **審查提示（Angular 18–20+ 現代 Signal API）**：
+> - **元件介面一致性**：檢查新元件是否優先使用 Signal-based `input()`、`output()`、`model()`，避免混用舊版裝飾器 `@Input()` / `@Output()` 與不可變性檢查遺漏。
+> - **`linkedSignal` 取代 `effect()` 同步可寫狀態**：當某個可寫狀態需依賴來源 Signal 重設或連動時，應使用 `linkedSignal()`，避免在 `effect()` 內手動 `.set()` 觸發額外變更檢測。
+> - **非同步資料狀態**：查詢非同步資源與載入／錯誤狀態時，留意是否可用 `resource()` / `rxResource()` 簡化手動訂閱管理與競態處理。
 
 ---
 

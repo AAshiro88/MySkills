@@ -24,7 +24,9 @@ description: 撰寫、修改或執行 SQL、Stored Procedure、ORM 查詢、Data
   - **資料庫暫存表**：於原本資料庫建立暫存備份表。常見寫法：
     - SQL Server：`SELECT * INTO <table>_bak_<yyyyMMdd_HHmm> FROM <table> WHERE ...`
     - MySQL / PostgreSQL / Oracle：`CREATE TABLE <table>_bak_<yyyyMMdd_HHmm> AS SELECT * FROM <table> WHERE ...`
-- **預設機制**：使用者未指定備份位置時，一律備份到**本機**；使用者明確指定時，依其要求選擇資料庫暫存表或其他方式。
+- **預設機制**：
+  - **非正式環境（本機 / 開發 / 測試）**：使用者未指定備份位置時，預設匯出備份檔存放本機並於回覆中告知路徑。
+  - **正式環境（Production）或目標環境不明時**：嚴格遵守 `AGENTS.md`「正式環境資料與 Credential 不得直接複製到本機、開發、測試、Staging 或第三方服務」——**不得預設將正式資料匯出至開發本機**；必須先向使用者確認目標環境、影響範圍，並由使用者指定採用「同資料庫暫存備份表」或「受控的正式備份位置」。
 - 備份指令依專案實際使用的 DBMS 撰寫，不假設版本或語法；DBMS 不明時先詢問。
 - 備份表命名需含來源表名與時間，避免覆蓋既有備份，並與既有物件不衝突。
 - 表內備份無法防範整個資料庫損毀；`DROP`、`TRUNCATE`、大量刪除、Schema 變更等不可逆或大範圍操作，建議額外做資料庫層級備份或匯出，並說明原因。
@@ -35,6 +37,9 @@ description: 撰寫、修改或執行 SQL、Stored Procedure、ORM 查詢、Data
 ### 例外
 
 - 純 `INSERT` 或 `SELECT` 不會損失既有資料，不需要備份（若可能影響既有資料，例如 `INSERT ... ON DUPLICATE` / `MERGE`，仍視為修改）。
+- **純擴充無損 Schema 變更（比例原則）**：
+  - 破壞性或會改寫既有資料的變更（例如 `DROP TABLE/COLUMN`、縮減型別長度、型別轉換、覆寫既有列的預設值變更）仍須先備份資料與結構。
+  - 單純新增可為 `NULL` 的欄位（`ADD <col> NULL`）或單純建立索引（`CREATE INDEX`）不會異動或損毀既有資料列內容，於大型資料表上不強制整表匯出資料備份（避免嚴重 I/O 衝擊與大量敏感資料搬移），但**仍須提供對應的還原 DDL（如 `ALTER TABLE ... DROP COLUMN`、`DROP INDEX`）並提醒鎖表與效能影響**；涉及 Schema Migration 與 Production 時仍須依 `AGENTS.md` 事先確認。
 - 使用者明確表示不需要備份時可以省略，但回覆中須簡短說明風險一次；影響 Production 時仍須依 `AGENTS.md` 確認目標與範圍。
 - 若是由 Agent 直接執行（而非只提供指令），同樣必須先備份並驗證成功，且須符合 `AGENTS.md` 的授權與確認規則。
 

@@ -18,6 +18,9 @@ This is a report the user asked for, so give it in full.
 - Find the expected load in the repo (README, deploy config): one person
   running a script, or many users and processes at once. Judge scale against
   that, and say which load you assumed.
+- Perform read-only static analysis only: per `AGENTS.md`, do NOT run build,
+  test, or lint commands unless explicitly requested. If suspected secrets are
+  found, mask them and never print full values.
 
 ## 2. Look for
 
@@ -60,34 +63,28 @@ This is a report the user asked for, so give it in full.
 
 ## 4. Output
 
-Very simple English: short sentences, everyday words. Explain a technical
-term the first time you use it. The reader may never have seen this code.
+**一律使用簡潔直白的繁體中文回覆**（除非使用者明確指定其他語言）。程式碼識別字維持英文，若提供建議程式碼片段，其註解一律使用繁體中文。必要時首次出現的專有名詞用一句話說明。
 
-Start with `What this change does:` in two or three sentences.
+先以 2–3 句話說明 `本次變更做什麼（What this change does）：`
 
-Then the findings in three groups, skip empty groups:
-- **Must fix:** bug, security, data loss, breaks at the expected load.
-- **Should fix:** risky code without a test, real slowness, duplication, a
-  function that mixes jobs, code that should not exist.
-- **Nice to have:** small speed-ups, shorter forms.
+接著依以下三個群組列出發現（空群組省略）：
+- **必須修正（Must fix）：** Bug、安全漏洞、資料遺失風險、在預期負載下會失效的問題。
+- **建議修正（Should fix）：** 缺少測試的風險邏輯、明顯效能瓶頸、重複邏輯、單一函式混雜多職責、應刪除的冗餘程式碼。
+- **可選優化（Nice to have）：** 小幅效能提升、更精簡的寫法。
 
-Number findings across all groups, so the user can say "fix 2 and 5".
-Every finding has all four parts, each one or two short sentences:
+跨群組統一編號，方便使用者指定（例如「修第 2 與第 5 項」）。每項發現包含四個欄位，各 1–2 句簡短說明：
 
-2. **Orders land on the wrong day** (`billing/close_day.py:L40-52`)
-   - **What this is:** At midnight this job closes the day and bills all orders of that day.
-   - **Problem:** It takes "today" from the server clock, which runs in UTC. An order placed
-     at 00:30 in Berlin is billed on the day before.
-   - **Fix:** Compute the day once in the shop's time zone:
-     `datetime.now(ZoneInfo("Europe/Berlin")).date()`. One line, nothing else changes.
-   - **If we skip it:** Late orders show the wrong date, and accounting fixes them by hand.
+2. **訂單結算日期錯誤**（`billing/close_day.py:L40-52`）
+   - **目前行為：** 排程於午夜關閉當日帳務並結算該日所有訂單。
+   - **問題：** 直接讀取跑在 UTC 的伺服器時鐘作為「今天」，柏林時間 00:30 建立的訂單會被算到前一天。
+   - **建議修正：** 改用商店時區計算日期：`datetime.now(ZoneInfo("Europe/Berlin")).date()`，只改一行。
+   - **忽略風險：** 深夜訂單日期錯誤，會計需人工逐筆修正。
 
-End with:
-- `Verdict: Ship.` or `Verdict: fix 1 and 3 first.`
-- `Lean: -<N> lines possible.` when lean findings exist.
-- `Not checked:` one line, if something mattered and you could not check it.
+結尾附上：
+- `結論（Verdict）：` `可合併（Ship）。` 或 `先修正第 1、3 項。`
+- `精簡空間（Lean）：` 若有可刪減項目，標註 `可減少約 <N> 行。`
+- `未檢查項目（Not checked）：` 一行說明未執行或未檢查的關鍵項目（如未實際執行測試）。
 
-Nothing found: `What this change does:`, then `Looks good. Ship.` and one line
-on what you checked.
+若無任何發現：先寫 `本次變更做什麼：`，接著寫 `整體良好，可合併。` 並以一行說明實際檢查了哪些範圍。
 
-Lists findings, changes no code.
+僅輸出審查報告，不修改任何程式碼。
